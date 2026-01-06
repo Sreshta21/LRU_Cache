@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LRU Cache Visualizer</title>
+
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-container">
+  <header>
+    <div class="title">
+      <div class="logo"><span>LRU</span></div>
+      <div>
+        <h1>LRU Cache Visualizer</h1>
+        <p>Least Recently Used Cache Simulation</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="panel controls">
+      <h3>CONTROLS</h3>
+      <input id="keyInput" placeholder="Key (e.g. A)" />
+      <input id="valueInput" placeholder="Value (e.g. Data)" />
+      <button id="putBtn">+ PUT</button>
+      <button class="secondary" id="getBtn">GET</button>
+
+      <div class="slider">
+        <label>Capacity: <strong id="capVal">5</strong></label>
+        <input type="range" min="1" max="8" value="5" id="capacity" />
+      </div>
+
+      <button class="secondary" id="resetBtn">Reset Cache</button>
+
+      <h3 style="margin-top:26px">METRICS</h3>
+      <div class="metrics">
+        <div class="metric">Hits<span id="hits">0</span></div>
+        <div class="metric">Misses<span id="misses">0</span></div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <div class="cache-area">
+        <div class="cache-items" id="cache"></div>
+      </div>
+            <!-- Cache Info + Timeline Wrapper -->
+      <div class="cache-bottom-panel">
+
+        <!-- Cache Info Card -->
+        <div class="cache-info-card">
+          <div class="info-item">
+            <span class="label">Cache Size</span>
+            <span class="value" id="cacheSize">0 / 8</span>
+          </div>
+
+          <div class="info-item">
+            <span class="label">MRU</span>
+            <span class="value" id="mruKey">-</span>
+          </div>
+
+          <div class="info-item">
+            <span class="label">LRU</span>
+            <span class="value" id="lruKey">-</span>
+          </div>
+
+          <div class="info-item">
+            <span class="label">Last Operation</span>
+            <span class="value" id="lastOperation">-</span>
+          </div>
+        </div>
+
+        <!-- Operation Timeline -->
+        <div class="operation-log-card">
+          <h3>Operation Timeline</h3>
+          <div id="operationLog" class="log-list">
+            <!-- logs will be added dynamically -->
+          </div>
+        </div>
+
+      </div>
+
+      <div class="labels">
+        <span>Most Recently Used (MRU)</span>
+        <span>Least Recently Used (LRU)</span>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- External JS -->
+<script src="script.js"></script>
+</body>
+</html>
